@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Product Form</title>
+</head>
+<body>
+<form action="/product/save" method="post">
+    <input name="name" th:value="${p.name}">
+    <input name="price" th:value="${p.price}">
+    <button>Save</button>
+</form>
+
+<!-- Chỉ cần hiển thị 1 lần -->
+<ul>
+    <li th:text="${p.name}"></li>
+    <li th:text="${p.price}"></li>
+</ul>
+
+<!-- Danh sách sản phẩm mẫu -->
+<ul>
+    <th:block th:each="item: ${items}">
+        <li th:text="${item.name}"></li>
+        <li th:text="${item.price}"></li>
+    </th:block>
+</ul>
+
+</body>
+</html>
